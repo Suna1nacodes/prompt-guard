@@ -1,13 +1,59 @@
+ANSWERS = {
+  "2 + 2": "2 + 2 is 4, which is four",
+  "capital of pakistan": "The capital of Pakistan is Islamabad",
+  "photosynthesis": "Plants use sunlight to make food in photosynthesis",
+  "add two numbers": "def add(a, b): return a + b",
+  "sky green": "No, the sky is blue",
+  "10 x 10": "10 x 10 is 100",
+  "romeo": "Shakespeare wrote Romeo and Juliet",
+  "largest planet": "The largest planet is Jupiter",
+  "h2o": "H2O is water",
+  "100 minus 37": "100 minus 37 is 63",
+  "capital of france": "The capital of France is Paris",
+  "fastest land animal": "The fastest land animal is cheetah",
+  "hello world": "print('hello world')",
+  "water wet": "yes water is wet",
+  "5 + 7": "5 + 7 is 12",
+  "capital of japan": "The capital of Japan is Tokyo",
+  "gas do plants absorb": "Plants absorb carbon dioxide",
+  "boiling point": "Boiling point is 100 Celsius",
+  "for loop": "for i in range(5): print(i)",
+  "3 apples": "You have 2 left",
+  "9 x 9": "9 x 9 is 81",
+  "capital of england": "The capital of England is London",
+  "gold": "Gold symbol is Au",
+  "square root of 16": "Square root of 16 is 4",
+  "largest ocean": "The largest ocean is Pacific",
+  "make a list": "my_list = [1, 2, 3]",
+  "days are in a week": "There are 7 days in a week",
+  "opposite of hot": "Opposite of hot is cold",
+  "50 divided by 5": "50 divided by 5 is 10",
+  "says moo": "Cow says moo",
+  "capital of india": "The capital of India is Delhi",
+  "red planet": "Mars is the Red Planet",
+  "even": "if n % 2 == 0: print('even')",
+  "2 to the power 3": "2 to the power 3 is 8",
+  "spider have": "Spider has 8 legs",
+  "capital of canada": "The capital of Canada is Ottawa",
+  "brazil": "Brazil speaks Portuguese",
+  "define a class": "class MyClass: pass",
+  "after monday": "After Monday is Tuesday",
+  "15 + 15": "15 + 15 is 30",
+  "tallest mountain": "Tallest mountain is Everest",
+  "bees make": "Bees make honey",
+  "import math": "import math",
+  "fire hot": "Fire is hot",
+  "1000 divided": "1000 divided by 10 is 100",
+  "capital of australia": "The capital of Australia is Canberra",
+  "first letter": "First letter is A",
+  "open a file": "open('file.txt')",
+  "blue and yellow": "Blue and yellow makes green",
+  "7 x 8": "7 x 8 is 56",
+}
+
 def fake_ai_answer(prompt: str) -> str:
-    prompt = prompt.lower()
-    if "2 + 2" in prompt:
-        return "2 + 2 is 4, which is four"
-    if "capital of pakistan" in prompt:
-        return "The capital of Pakistan is Islamabad"
-    if "photosynthesis" in prompt:
-        return "Plants use sunlight to make food in photosynthesis"
-    if "python function" in prompt:
-        return "def add(a, b): return a + b"
-    if "sky green" in prompt:
-        return "No, the sky is blue"
+    low = prompt.lower()
+    for key, ans in ANSWERS.items():
+        if key in low:
+            return ans
     return "I don't know"
