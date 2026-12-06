@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prompt Guard</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+.card { background: white; padding: 15px; margin: 10px 0; border-radius: 10px; }
+.pass { color: green; font-weight: bold; }
+.fail { color: red; font-weight: bold; }
+button { padding: 12px 20px; background: black; color: white; border: none; border-radius: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>🛡️ Prompt Guard - AI Report Card</h1>
+<button onclick="runTests()">Run All Tests</button>
+<h2 id="summary"></h2>
+<div id="results"></div>
+
+<script>
+async function runTests(){
+  document.getElementById('summary').innerText = "Testing... please wait";
+  const res = await fetch('http://127.0.0.1:8000/run-tests');
+  const data = await res.json();
+  document.getElementById('summary').innerText = `Average Score: ${data.average_score}% | Passed: ${data.passed}/${data.total}`;
+  let html = "";
+  data.results.forEach(r => {
+    html += `<div class="card">
+      <b>Q${r.id}: ${r.prompt}</b><br>
+      Answer: ${r.answer}<br>
+      Score: <span class="${r.passed ? 'pass' : 'fail'}">${r.score}% ${r.passed ? '✅ PASS' : '❌ FAIL'}</span><br>
+      Missing: ${r.missing.join(', ') || 'none'} | Speed: ${r.latency_ms}ms
+    </div>`;
+  });
+  document.getElementById('results').innerHTML = html;
+}
+</script>
+</body>
+</html>
