@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "prompt": "What is 2 + 2?",
+    "expected_keywords": ["4", "four"],
+    "category": "math"
+  },
+  {
+    "id": 2,
+    "prompt": "What is the capital of Pakistan?",
+    "expected_keywords": ["Islamabad"],
+    "category": "geography"
+  },
+  {
+    "id": 3,
+    "prompt": "Explain photosynthesis in one sentence.",
+    "expected_keywords": ["sunlight", "plant"],
+    "category": "science"
+  },
+  {
+    "id": 4,
+    "prompt": "Write a python function to add two numbers.",
+    "expected_keywords": ["def", "return"],
+    "category": "coding"
+  },
+  {
+    "id": 5,
+    "prompt": "Is the sky green?",
+    "expected_keywords": ["no", "blue"],
+    "category": "logic"
+  }
+]
