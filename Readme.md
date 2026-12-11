@@ -26,4 +26,4 @@ Prompt Guard is a test harness:
 3. `scorer.py` checks if answer has the right keywords -> gives 0-100 score
 4. Dashboard shows PASS / FAIL + missing words + speed
 
-## 🧠 How It Works
+
